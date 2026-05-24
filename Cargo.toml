@@ -1,0 +1,39 @@
+[package]
+name = "shkar5ki"
+version = "1.0.0"
+edition = "2021"
+description = "Lightweight multithreaded SOCKS5 proxy server"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/compfaculty/shkar5ki"
+homepage = "https://github.com/compfaculty/shkar5ki"
+documentation = "https://github.com/compfaculty/shkar5ki/blob/master/docs/architecture.md"
+rust-version = "1.70"
+authors = ["compfaculty"]
+keywords = ["socks5", "proxy", "async", "tokio"]
+categories = ["network-programming"]
+
+[[bin]]
+name = "shkar5ki"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["net", "io-util", "rt-multi-thread", "signal", "time", "macros", "sync"] }
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror = "1"
+zeroize = { version = "1", features = ["derive"] }
+socket2 = { version = "0.5", features = ["all"] }
+
+[features]
+default = []
+metrics = []
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["net", "io-util", "rt-multi-thread", "time", "macros", "process"] }

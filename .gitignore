@@ -1,0 +1,6 @@
+/target/
+*.o
+*.out
+microsocks
+*.swp
+*.tar.xz
